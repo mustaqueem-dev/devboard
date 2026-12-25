@@ -1,0 +1,5 @@
+# Goal : Build the image for DevBoard Frontend and Push to Docker hub
+name: CI
+on:
+  push:
+  branches: [
