@@ -5,7 +5,30 @@ on:
   push:
       branches: [dev]
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-deployment-path: frontend/package-lock.json
+
+      -  name: Install Node.js dependencies
+         run: npm ci
+
+      - name: Run linters
+        run: npm run lint
+        
   build-and-push:
+    needs: [code-lint]
     runs-on: ubuntu-latest
     steps:
       - name: checkout code
